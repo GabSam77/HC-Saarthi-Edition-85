@@ -11,7 +11,7 @@ const page=()=>(location.hash||'#home').slice(1).split(/[/?]/)[0]||'home';
 /* ---------- Account menu ---------- */
 const label=document.querySelector('.header-label');
 if(label){
- label.innerHTML=`<button type="button" class="acct63-signin" hidden>Sign in</button><div class="acct63"><button type="button" class="acct63-btn avatar" aria-haspopup="menu" aria-expanded="false" aria-controls="acct63-menu" aria-label="Account menu">FO</button><div class="acct63-menu" id="acct63-menu" role="menu" hidden></div></div>`;
+ label.innerHTML=`<button type="button" class="acct63-signin" hidden>Sign in</button><div class="acct63"><button type="button" class="acct63-btn avatar" aria-haspopup="menu" aria-expanded="false" aria-controls="acct63-menu" aria-label="Family office account menu">Family office</button><div class="acct63-menu" id="acct63-menu" role="menu" hidden></div></div>`;
 }
 const btn=document.querySelector('.acct63-btn'),menu=document.getElementById('acct63-menu');
 function paintMenu(){if(!menu)return;const on=signedIn(),em=email();

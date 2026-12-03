@@ -40,7 +40,7 @@ servicesPage=function(){let html=priorServices();
  html=html.replace(/<aside class="hx-service-requests"[\s\S]*?<\/aside>/,'');
  html=html.replace('<div class="hx-service-layout">','<div class="hx-service-layout e51-svc-single">');
  html=html.replace(/<div class="searchbox">(?:(?!<\/div>)[\s\S])*?id="service-search"[\s\S]*?<\/div>/,'');
- html=html.replace('<p class="hx-service-lead-note">Choose a service and subtype, link a property, then submit your request.</p>','<p class="hx-service-lead-note">Choose a service and subtype, link a property, then submit your request and track progress on a real-time basis.</p>');
+ html=html.replace('<p class="hx-service-lead-note">Choose a service and subtype, link a property, then submit your request.</p>','<p class="hx-service-lead-note">Choose a service and subtype, link a property, then submit your request and track its progress.</p>');
  html=html.replace(/<span class="hx-op-eyebrow">\d+ SERVICES ACROSS \d+ AREAS<\/span>/,'');
  html=html.replace(/<details class="hx-service-group" data-hx-service-group="(\d+)" (open)?\s*>/g,(m,i)=>`<details class="hx-service-group" data-hx-service-group="${i}" ${closed51.has(+i)?'':'open'}>`);
  html=html.replace('<span class="hx-op-eyebrow">YOUR WORKSPACE</span>','');

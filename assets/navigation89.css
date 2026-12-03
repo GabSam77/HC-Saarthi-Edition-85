@@ -1,0 +1,14 @@
+#why .lp37-section-intro h2{font-size:clamp(36px,4vw,58px);line-height:1.05;letter-spacing:-.04em;margin:0 0 12px}
+#why .about89-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.about89-card{display:grid;grid-template-columns:clamp(70px,8vw,112px) 1fr auto;gap:clamp(12px,1.3vw,20px);align-items:center;background:white;color:#13344d;border:1px solid #dbe2e8;border-radius:12px;padding:16px;text-decoration:none}
+.about89-card img{width:100%;height:92px;object-fit:cover;border-radius:6px}
+.about89-card h3{font-size:clamp(18px,1.5vw,24px);line-height:1.2;margin:0 0 7px}
+.about89-card p{font-size:14px;line-height:1.48;color:#506575;margin:0}.about89-card>span{color:#aa2438}.about89-card:hover{border-color:#8699a6}
+.menu89-tab{display:inline-flex;align-items:center;flex:none}.menu89-toggle{color:#53697b;border:0;background:none;font-size:15px;padding:10px 4px;cursor:pointer}
+#menu89-panel{position:fixed;z-index:1300;width:min(310px,calc(100vw - 16px));overflow:auto;border:1px solid #d8e0e6;background:#fff;color:#13344c;border-radius:9px;box-shadow:0 10px 35px #13344c23;padding:6px;font:500 14px/1.35 Arial,sans-serif;text-align:left}#menu89-panel[hidden]{display:none}
+#menu89-panel a,#menu89-panel summary,.menu89-soon{display:block;padding:11px 12px;border-radius:4px;color:inherit;text-decoration:none;cursor:pointer}#menu89-panel details>div{border-left:2px solid #d6dfe5;margin-left:12px}#menu89-panel summary:after{content:'⌄';float:right}#menu89-panel a:hover,#menu89-panel summary:hover,#menu89-panel details[open]>summary{background:#eef2f5}
+#menu89-panel .menu89-soon,.hx-service-items .soon89{color:#67737b;background:#f1f2f3;cursor:default}.menu89-soon small,.soon89 small{font-size:10px;margin-left:6px;font-weight:500}
+.site-header .header-label .acct63-btn.avatar,.site-header .header-label>.avatar{width:auto!important;min-width:max-content;padding:0 12px!important;border-radius:20px!important;white-space:nowrap;text-transform:none!important}
+#app [id],#why,#about,#membership,.r59-col{scroll-margin-top:115px}
+@media(max-width:820px){#why .about89-grid{grid-template-columns:1fr}.about89-card{padding:12px}.about89-card img{height:74px}.site-header .header-label{position:absolute;display:inline-flex!important;top:10px;right:16px}.menu89-toggle{padding:8px 6px}}
+@media(max-width:820px){.site-header .n42{right:126px}.site-header:has(.acct63:not([hidden])) .brand{max-width:calc(100% - 155px)!important}.site-header #navigation{gap:10px!important}}
