@@ -9,6 +9,7 @@
   home:[['About Saarthi','why'],['About HDFC Capital','about'],['Membership options','membership']],
   research:[['Latest research',[['Videos','.r59-videos'],['Reports','.r59-reports']]],
    ['Research topics',[['Infrastructure research','r42-infra'],['Micro-market data & trends','r42-market'],['Developer & project intelligence','r42-dev'],['Macro research','r42-macro'],['Thematic research','r42-theme'],['Policy, regulatory & tax updates','r42-policy'],['Custom research requests','r42-custom']]],['What you follow','r42-cover-h']],
+  location:[['Overview','li-top'],['What a report covers','li-covers'],['How it works','li-how'],['Generate a report','li-generate']],
   opportunities:['Co-investments','Upcoming projects','Income-generating assets','Special situations','Online bond platform'].map((title,i)=>[title,'op-type-'+i]),
   portfolio:[['Overview','overview'],['Assets',[['Asset register','assets'],['My documents','documents'],['My services','services']]],['Returns & scenarios',[['Returns','returns'],['Scenarios','scenarios']]],['Cash flow','cash']],
   services:serviceGroups.map(([title,items])=>[title,items.map(name=>[name,name])])
@@ -69,6 +70,7 @@
   const contains=items=>items.some(([,v])=>Array.isArray(v)?contains(v):v===key);
   if(!contains(menus[page]))return;
   if(page==='portfolio'){window.CIOModel.state.tab=key;window.render();return}
+  if(page==='location'){window.LocationIntel89?.go(key);return}
   if(page==='services'&&!comingServices.has(key)){serviceForm(key);return}
   const node=key.startsWith('.')?document.querySelector(key):document.getElementById(key);
   if(node){node.scrollIntoView({block:'start'});node.setAttribute('tabindex','-1');node.focus({preventScroll:true})}
