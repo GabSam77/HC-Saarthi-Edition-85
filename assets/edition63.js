@@ -46,7 +46,7 @@ function profile(){const em=email(),S=window.CIOModel?.state,n=S?.assets?.length
 
 /* ---------- Sign-in screen for private pages ---------- */
 const gate=document.createElement('section');gate.className='gate63';gate.id='gate63';gate.hidden=true;gate.setAttribute('aria-label','Sign in');
-gate.innerHTML=`<div class="gate63-card"><div class="gate63-brand"><span>SAARTHI</span><small>Private workspace</small></div><h1>Sign in to continue</h1><p>Explore the Saarthi demonstration workspace.</p><form id="gate63-form" novalidate><label>Username<input type="text" name="email" autocomplete="username" placeholder="Enter any username"></label><label>Password<input type="password" name="code" autocomplete="off" placeholder="Enter any password"></label><p class="gate63-error" role="alert"></p><button type="submit">Sign in</button></form><p class="acct63-note">Preview access only. Any username and password will work. Please do not use real credentials.</p><a class="gate63-back" href="#home">← Back to home</a></div>`;
+gate.innerHTML=`<div class="gate63-card"><div class="gate63-brand"><span>SAARTHI</span><small>Private workspace</small></div><h1>Sign in to continue</h1><form id="gate63-form" novalidate><label>Username<input type="text" name="email" autocomplete="username" placeholder="Enter your username"></label><label>Password<input type="password" name="code" autocomplete="off" placeholder="Enter your password"></label><p class="gate63-error" role="alert"></p><button type="submit">Sign in</button></form><a class="gate63-back" href="#home">← Back to home</a></div>`;
 document.getElementById('app')?.before(gate);
 let signInRequested = false;
 const signInButton = label?.querySelector('.acct63-signin');
@@ -74,13 +74,13 @@ function showGate(focus) {
 function applyGate() {
  const home = page() === 'home';
  const authenticated = signedIn();
- // The public demo allows first-time visitors to explore without signing in.
- const locked = !authenticated && (signInRequested || (get(OUT_KEY) === '1' && PRIVATE.includes(page())));
+ // Only Home is open to signed-out visitors; every other page shows the sign-in screen.
+ const locked = !authenticated && (signInRequested || PRIVATE.includes(page()));
  gate.hidden = !locked;
  document.documentElement.classList.toggle('hc-locked', locked);
  document.documentElement.classList.toggle('hc-signed-out', !authenticated);
- if (signInButton) signInButton.hidden = !home || authenticated || locked;
- if (account) account.hidden = home && !authenticated;
+ if (signInButton) signInButton.hidden = authenticated;
+ if (account) account.hidden = !authenticated;
  if (locked || !authenticated) closeMenu();
 }
 signInButton?.addEventListener('click', () => showGate(true));

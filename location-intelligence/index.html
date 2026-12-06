@@ -1194,7 +1194,7 @@ body.sv-lock { overflow: hidden; }
 @media (max-width: 600px) { .p2-head { flex-direction: column; } }
 @media (max-width: 899px) { #catGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 </style>
-<script>if (/[?&]embed=saarthi\b/.test(location.search)) document.documentElement.classList.add("embedded");</script>
+<script>if (/[?&]embed=saarthi\b/.test(location.search) || window.name === "saarthi-li") document.documentElement.classList.add("embedded");</script>
 <style id="redesign-sections">
 /* Sections taken from the December 2026 redesign */
 #capabilities { --brand:#A51F2D;--brand-deep:#7F1825;--brand-soft:#F9EDEF;--ink:#10243E;--navy:#10243E;--navy-soft:#EEF2F7;--fg:#263548;--muted:#5D6877;--dim:#8791A0;--bg-2:#F6F7F9;--surface-2:#FBFCFD;--line:#E2E5EA;--line-soft:#EEF0F3;--r:10px;--r-lg:14px;--gutter:clamp(20px, 4.1vw, 56px);--sh-1:0 1px 2px rgba(16,36,62,.045);--sh-2:0 8px 24px -16px rgba(16,36,62,.22);--sh-3:0 20px 48px -28px rgba(16,36,62,.28);--ease:cubic-bezier(.2,.7,.1,1);--focus-ring:0 0 0 3px rgba(165,31,45,.16);color:var(--fg);font-size:15px; }
@@ -2199,8 +2199,45 @@ body.b23 .bd-hint { left: 50% !important; right: auto !important; bottom: 40px !
 @media (max-width: 760px) { #view-report .rv-actions .rv-fit { padding-inline: 7px; font-size: 10px; } }
 
 
-/* Inside HC Saarthi */
+/* ===== Inside HC Saarthi: Saarthi's type, colours and components ===== */
+html.embedded { --f-display: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; --f-body: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; --f-mono: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; --nav-h: 58px; --ink:#102F49; --navy:#102F49; --fg:#18364C; --muted:#506C80; --dim:#7D909E; --brand:#AA2438; --brand-deep:#861C2C; --brand-soft:#F9EDEF; --line:#DBE2E8; --line-soft:#E9EEF1; --bg-2:#F6F8F8; --surface-2:#F8FAFB; --navy-soft:#EEF2F5; }
+html.embedded #capabilities, html.embedded #how, html.embedded body.b23 { --ink:#102F49; --navy:#102F49; --fg:#18364C; --muted:#506C80; --dim:#7D909E; --brand:#AA2438; --brand-deep:#861C2C; --brand-soft:#F9EDEF; --line:#DBE2E8; --line-soft:#E9EEF1; --bg-2:#F6F8F8; --surface-2:#F8FAFB; --navy-soft:#EEF2F5; }
+html.embedded body { color: var(--fg); letter-spacing: -.0075em; }
+html.embedded .mono { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+/* headings: Saarthi's tight, heavy sans */
+html.embedded .display, html.embedded .h2, html.embedded h1, html.embedded h2 { font-family: var(--f-display); font-weight: 650; font-variation-settings: normal; letter-spacing: -.045em; color: var(--ink); }
+html.embedded .display { font-size: clamp(40px, 5vw, 72px); line-height: 1.03; }
+html.embedded .h2 { font-size: clamp(30px, 3.3vw, 48px); line-height: 1.08; }
+html.embedded h3 { font-family: var(--f-display); font-weight: 650; letter-spacing: -.015em; }
+html.embedded .grad { font-style: normal; color: var(--brand); }
+/* small labels */
+html.embedded .eyebrow, html.embedded .pill-eyebrow { font: 700 11px/1.4 var(--f-body); letter-spacing: .15em; text-transform: uppercase; color: #C52336; }
+html.embedded .eyebrow::before { display: none; }
+html.embedded .pill-eyebrow { padding: 0; border: 0; background: none; box-shadow: none; }
+/* buttons: Saarthi's navy primary, 8px corners */
+html.embedded .btn { border-radius: 8px; font-weight: 600; letter-spacing: 0; }
+html.embedded .btn-primary { background: var(--ink); background-image: none; border-color: var(--ink); color: #fff; box-shadow: none; }
+html.embedded .btn-primary:hover:not(:disabled) { background: #0A2438; }
+html.embedded .btn-primary:disabled { background: #B7C3CC; border-color: #B7C3CC; }
+html.embedded .btn-shine { display: none; }
+/* the bar at the top becomes a slim section bar under Saarthi's header */
 html.embedded .nav .brand, html.embedded .foot-band { display: none !important; }
+html.embedded .nav { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border-bottom: 1px solid #E4E9ED; }
+html.embedded .nav-links button { font: 500 14px/1 var(--f-body); color: #53697B; }
+html.embedded .nav-links button:hover { color: var(--ink); }
+html.embedded .nav .btn { --h: 38px; font-size: 13px; padding: 0 16px; }
+/* builder steps 1, 4, 5, generating and the report viewer need no bar: Saarthi's header is above */
+html.embedded body:not([data-route="home"]):not(.b23) { --nav-h: 0px; }
+html.embedded body:not([data-route="home"]):not(.b23) .nav { display: none; }
+html.embedded body:not([data-route="home"]):not(.b23) #view-build,
+html.embedded body:not([data-route="home"]):not(.b23) #view-generating,
+html.embedded body:not([data-route="home"]):not(.b23) #view-report { padding-top: 0; }
+html.embedded body[data-route="build"]:not(.b23) .builder { padding-top: 22px; }
+html.embedded .mobile-cta { display: none !important; }
+/* Saarthi's footer, copied in by Saarthi */
+.host-foot:empty { display: none; }
+html.embedded body[data-route="generating"] .host-foot, html.embedded body[data-route="report"] .host-foot, html.embedded body[data-route="explore"] .host-foot { display: none; }
+html:not(.embedded) .host-foot { display: none; }
 
 </style>
 </head>
@@ -2298,7 +2335,7 @@ html.embedded .nav .brand, html.embedded .foot-band { display: none !important; 
       </div>
       <div class="bento">
         <article class="tile t-overview">
-          <div class="cap-copy"><p class="cap-index">PROPERTY SNAPSHOT</p><h3>Property Overview</h3><p>The key facts of the property and its project in one place.</p></div>
+          <div class="cap-copy"><h3>Property Overview</h3><p>The key facts of the property and its project in one place.</p></div>
           <dl class="fact-grid" aria-label="Property facts">
             <div><dt>Property type</dt><dd>Apartment &middot; under construction</dd></div>
             <div><dt>Carpet area</dt><dd>1,050 sq ft</dd></div>
@@ -2309,7 +2346,7 @@ html.embedded .nav .brand, html.embedded .foot-band { display: none !important; 
           </dl>
         </article>
         <article class="tile t-litigation">
-          <div class="cap-copy"><p class="cap-index">COURT &amp; RECORD CHECKS</p><h3>Litigation</h3><p>Cases and disputes linked to the property, its owners and the developer.</p></div>
+          <div class="cap-copy"><h3>Litigation</h3><p>Cases and disputes linked to the property, its owners and the developer.</p></div>
           <ul class="check-list" aria-label="Litigation checks">
             <li><span>Civil and property suits</span><b class="st-ok">None found</b></li>
             <li><span>RERA complaints</span><b class="st-warn">2 &middot; disposed</b></li>
@@ -2319,7 +2356,7 @@ html.embedded .nav .brand, html.embedded .foot-band { display: none !important; 
           </ul>
         </article>
         <article class="tile t-developer">
-          <div class="cap-copy"><p class="cap-index">TRACK RECORD</p><h3>Developer</h3><p>Delivery history, completed projects and the current pipeline.</p></div>
+          <div class="cap-copy"><h3>Developer</h3><p>Delivery history, completed projects and the current pipeline.</p></div>
           <div class="dev-record" aria-label="Developer track record">
             <div class="dev-stats"><div><b>24</b><span>Projects delivered</span></div><div><b>83%</b><span>Delivered on time</span></div><div><b>12</b><span>Ongoing (RERA)</span></div></div>
             <div class="dev-bar"><i style="--w:83%"></i><i class="late" style="--w:17%"></i></div>
@@ -2327,7 +2364,7 @@ html.embedded .nav .brand, html.embedded .foot-band { display: none !important; 
           </div>
         </article>
         <article class="tile t-own">
-          <div class="cap-copy"><p class="cap-index">TITLE RECORDS</p><h3>Title</h3><p>A readable chronology of recorded title events.</p></div>
+          <div class="cap-copy"><h3>Title</h3><p>A readable chronology of recorded title events.</p></div>
           <ol class="title-chain" aria-label="Title history">
             <li><time>1996</time><span class="chain-node"></span><span><b>Original ownership</b><small>Registered deed</small></span></li>
             <li><time>2005</time><span class="chain-node"></span><span><b>Ownership transfer</b><small>Sale deed</small></span></li>
@@ -2337,7 +2374,7 @@ html.embedded .nav .brand, html.embedded .foot-band { display: none !important; 
           </ol>
         </article>
         <article class="tile t-zone">
-          <div class="cap-copy"><p class="cap-index">LAND USE</p><h3>Regulatory &amp; Approvals</h3><p>Parcel context and planning controls at a glance.</p></div>
+          <div class="cap-copy"><h3>Regulatory &amp; Approvals</h3><p>Parcel context and planning controls at a glance.</p></div>
           <svg class="cap-graphic zoning-graphic" viewBox="0 0 500 220" role="img" aria-label="Master plan showing residential, mixed-use, commercial and open-space parcels">
             <path class="zone-road" d="M4 56H496M4 170H496M89 4V216M379 4V216M226 4V216"/>
             <g class="zone-parcels">
@@ -2355,7 +2392,7 @@ html.embedded .nav .brand, html.embedded .foot-band { display: none !important; 
           <div class="zone-legend"><span><i class="z-res"></i>Residential</span><span><i class="z-mix"></i>Mixed use</span><span><i class="z-open"></i>Open space</span><span><i class="z-com"></i>Commercial</span></div>
         </article>
         <article class="tile t-infra">
-          <div class="infra-top"><div class="cap-copy"><p class="cap-index">CONNECTIVITY</p><h3>Infrastructure and Connectivity</h3><p>See how transport routes and civic destinations relate to a site.</p></div></div>
+          <div class="infra-top"><div class="cap-copy"><h3>Infrastructure and Connectivity</h3><p>See how transport routes and civic destinations relate to a site.</p></div></div>
           <svg class="cap-graphic infra-graphic" viewBox="0 0 820 405" role="img" aria-label="Five kilometre city map with a subject parcel, roads, a proposed transit route, station, civic amenity and distances">
             <defs><pattern id="infraGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width=".7"/></pattern></defs>
             <rect width="820" height="405" fill="url(#infraGrid)"/>
@@ -2380,7 +2417,7 @@ html.embedded .nav .brand, html.embedded .foot-band { display: none !important; 
           </svg>
         </article>
         <article class="tile t-market">
-          <div class="cap-copy"><p class="cap-index">MARKET CONTEXT</p><h3>Market &amp; Catchment</h3><p>Average residential capital values · INR per sq ft.</p></div>
+          <div class="cap-copy"><h3>Market &amp; Catchment</h3><p>Average residential capital values · INR per sq ft.</p></div>
           <svg class="cap-graphic market-graphic" viewBox="0 0 500 210" role="img" aria-label="Residential capital value chart from 8,200 rupees per square foot in 2022 to 10,850 in 2026">
             <defs><linearGradient id="marketFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#A51F2D" stop-opacity=".19"/><stop offset="1" stop-color="#A51F2D" stop-opacity="0"/></linearGradient></defs>
             <text class="chart-heading" x="46" y="18">AVERAGE CAPITAL VALUE</text><text class="chart-unit" x="421" y="18">₹ / SQ FT</text>
@@ -2393,7 +2430,7 @@ html.embedded .nav .brand, html.embedded .foot-band { display: none !important; 
           </svg>
         </article>
         <article class="tile t-site">
-          <div class="cap-copy"><p class="cap-index">SITE CONDITIONS</p><h3>Site Attributes &amp; Considerations</h3><p>Terrain, slope and environmental context at parcel scale.</p></div>
+          <div class="cap-copy"><h3>Site Attributes &amp; Considerations</h3><p>Terrain, slope and environmental context at parcel scale.</p></div>
           <svg class="cap-graphic terrain-graphic" viewBox="0 0 500 220" role="img" aria-label="Isometric terrain model with parcel and terrain indicators">
             <path class="terrain-shadow" d="m53 146 190-106 216 108-193 70z"/>
             <path class="terrain-layer layer-a" d="m53 137 190-106 216 108-193 69z"/><path class="terrain-layer layer-b" d="m67 128 176-98 202 101-179 64z"/><path class="terrain-layer layer-c" d="m83 118 160-90 181 91-163 58z"/>
@@ -2705,6 +2742,7 @@ html.embedded .nav .brand, html.embedded .foot-band { display: none !important; 
   </div>
 </section>
 
+<div class="host-foot" id="hostFoot"></div>
 </main>
 
 <!-- Mobile sticky CTA -->
@@ -4764,14 +4802,14 @@ PF.geo = {
         <div class="sub-head"><h3>${c.name}</h3><p>${c.blurb}</p></div>
         <p class="type-k">Sections in this report</p>
         <ol class="type-secs">${secs.map(x => `<li><span class="mono">${x.num}</span>${x.title}</li>`).join('')}</ol>
-      </div>` : '') + `
+      </div>` : `
       <section class="phase2" aria-label="Property types coming in phase 2">
         <div class="p2-head">
           <div><h4>More property types</h4><p>Commercial, institutional and infrastructure assets join in phase 2.</p></div>
           <span class="soon-pill soon-pill-lg">Coming soon</span>
         </div>
         <ul class="p2-list">${PF.phase2.map(([n, ic]) => `<li class="is-soon" data-soon="${n}">${PF.icon(ic)}<span>${n}</span></li>`).join('')}<li class="p2-more">and more</li></ul>
-      </section>`;
+      </section>`);
   }
 
   /* ---------- step 2: sections ---------- */
@@ -4850,7 +4888,7 @@ PF.geo = {
     if (n === 5) PF.loc.enterConfirm();
     renderRail();
     const top = $('#view-build').getBoundingClientRect().top + scrollY;
-    if (scrollY > top + 40) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (scrollY > top + 40) window.scrollTo({ top: 0, behavior: 'instant' });
   }
   B.setStep = setStep;
   B.renderRail = () => renderRail();
@@ -5241,7 +5279,7 @@ PF.geo = {
     if (view === 'generating' && !PF._generating) view = 'build';
     $$('.view').forEach(v => v.classList.toggle('is-active', v.dataset.view === view));
     document.body.dataset.route = view;
-    if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     if (view === 'home') PF.home && PF.home.onShow(); else PF.home && PF.home.onHide && PF.home.onHide();
     if (view !== 'generating' && PF._genCity) PF._genCity.stop();
     if (view === 'explore') PF.home && PF.home.onExploreShow();
@@ -5404,6 +5442,29 @@ t)).default()}catch(e){warn(`JpxImage#getJsModule: ${e}`)}e(n)}static async#N(e,
   };
   new MutationObserver(function () { PF.syncB23(); }).observe(document.body, { attributes: true, attributeFilter: ['data-route'] });
   PF.syncB23();
+})();
+</script>
+<script>
+/* Inside HC Saarthi: Saarthi sends its footer and its menu choices as messages */
+(function () {
+  if (!document.documentElement.classList.contains('embedded') || window.parent === window) return;
+  function go(key) {
+    var route = document.body.dataset.route;
+    var click = function (q) { var el = document.querySelector(q); if (el) el.click(); };
+    if (key === 'li-generate') { if (route !== 'build') click('[data-go="build"]'); return; }
+    if (route !== 'home') click('[data-go="home"]');
+    setTimeout(function () {
+      if (key === 'li-covers') click('[data-scroll="capabilities"]');
+      else if (key === 'li-how') click('[data-scroll="how"]');
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, route !== 'home' ? 250 : 0);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.source !== window.parent || !e.data || typeof e.data !== 'object') return;
+    if (e.data.type === 'saarthi:foot') { var slot = document.getElementById('hostFoot'); if (slot) slot.innerHTML = String(e.data.html || ''); }
+    if (e.data.type === 'saarthi:go') go(String(e.data.key || ''));
+  });
+  window.parent.postMessage({ type: 'li:ready' }, '*');
 })();
 </script>
 </body>
