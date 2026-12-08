@@ -8,7 +8,7 @@
  const menus={
   home:[['About Saarthi','why'],['About HDFC Capital','about'],['Membership options','membership']],
   research:[['Latest research',[['Videos','.r59-videos'],['Reports','.r59-reports']]],
-   ['Research topics',[['Infrastructure research','r42-infra'],['Micro-market data & trends','r42-market'],['Developer & project intelligence','r42-dev'],['Macro research','r42-macro'],['Thematic research','r42-theme'],['Policy, regulatory & tax updates','r42-policy'],['Custom research requests','r42-custom']]],['What you follow','r42-cover-h']],
+   ['Research topics',[['Infrastructure research','r42-infra'],['Macro research','r42-macro'],['Thematic research','r42-theme'],['Policy, regulatory & tax updates','r42-policy'],['Custom research requests','r42-custom']]],['What you follow','r42-cover-h']],
   location:[['Overview','li-top'],['What a report covers','li-covers'],['How it works','li-how'],['Generate a report','li-generate']],
   opportunities:['Co-investments','Upcoming projects','Income-generating assets','Special situations','Online bond platform'].map((title,i)=>[title,'op-type-'+i]),
   portfolio:[['Overview','overview'],['Assets',[['Asset register','assets'],['My documents','documents'],['My services','services']]],['Returns & scenarios',[['Returns','returns'],['Scenarios','scenarios']]],['Cash flow','cash']],
